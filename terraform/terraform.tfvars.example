@@ -1,0 +1,25 @@
+# Example Terraform variables file
+# Copy this file to terraform.tfvars and customize for your environment
+
+aws_region = "ap-southeast-1"
+environment = "dev"
+app_name = "hello-world"
+
+# Container configuration
+app_port = 8080
+container_cpu = 256
+container_memory = 512
+
+# Scaling configuration
+desired_count = 2
+
+# Network configuration
+vpc_cidr = "10.0.0.0/16"
+availability_zones = ["ap-southeast-1a", "ap-southeast-1b"]  # Minimum 2 AZs required for ALB
+
+# Monitoring
+log_retention_days = 7
+
+# GitHub CI/CD (Optional - only needed if using GitHub Actions)
+github_org  = "your-github-username"  # Your GitHub username
+github_repo = "exercise-test"         # Your repository name
