@@ -138,6 +138,23 @@ resource "aws_cloudwatch_dashboard" "main" {
           region  = var.aws_region
           title   = "Application Logs"
         }
+      },
+      {
+        type   = "metric"
+        x      = 0
+        y      = 12
+        width  = 12
+        height = 6
+        properties = {
+          title  = "HTTP Status Codes"
+          region = var.aws_region
+          metrics = [
+            ["AWS/ApplicationELB", "HTTPCode_Target_2XX_Count", "LoadBalancer", aws_lb.main.arn_suffix, { label = "2XX (Success)", stat = "Sum", color = "#2ca02c" }],
+            ["AWS/ApplicationELB", "HTTPCode_Target_4XX_Count", "LoadBalancer", aws_lb.main.arn_suffix, { label = "4XX (Client Error)", stat = "Sum", color = "#ff7f0e" }],
+            ["AWS/ApplicationELB", "HTTPCode_Target_5XX_Count", "LoadBalancer", aws_lb.main.arn_suffix, { label = "5XX (Server Error)", stat = "Sum", color = "#d62728" }]
+          ]
+          period = 60
+        }
       }
     ]
   })

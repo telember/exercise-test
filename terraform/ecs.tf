@@ -165,6 +165,10 @@ resource "aws_ecs_service" "app" {
   tags = {
     Name = "${var.app_name}-service"
   }
+
+  lifecycle {
+    ignore_changes = [task_definition]
+  }
 }
 
 # Auto Scaling Target
